@@ -10,7 +10,8 @@ on:
 jobs:
   deploy-parity:
     name: Blog content deploy parity
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04; root Playwright 1.58.x cannot install Chromium there.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -64,7 +65,7 @@ jobs:
           mv content/.ci-blog-hub-hidden content/blog
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # match deploy-parity; see comment on deploy-parity job
     timeout-minutes: 35
     needs: deploy-parity
 
