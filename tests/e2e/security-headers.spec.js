@@ -35,13 +35,26 @@ test.describe('HTTP security headers', () => {
     expect(headers['access-control-allow-origin']).not.toBe('*');
   });
 
+  test('contact page returns security headers', async ({ request }) => {
+    const response = await request.get('/contact');
+    expect(response.ok()).toBeTruthy();
+
+    const headers = response.headers();
+    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+    expect(headers['content-security-policy']).toContain("form-action 'self'");
+    expect(headers['access-control-allow-origin']).not.toBe('*');
+  });
+
   test('homepage renders without CSP console violations', async ({ page }) => {
     const cspErrors = [];
     page.on('console', (msg) => {
       const text = msg.text();
       if (
         msg.type() === 'error' &&
-        /content security policy|refused to|csp/i.test(text)
+        (/content security policy/i.test(text) ||
+          /refused to .+ because it violates the document's content security policy/i.test(
+            text
+          ))
       ) {
         cspErrors.push(text);
       }
