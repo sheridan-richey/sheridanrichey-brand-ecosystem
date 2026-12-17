@@ -1,4 +1,5 @@
 const path = require('path')
+const { getSecurityHeaders } = require('./lib/security-headers')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -25,6 +26,14 @@ const nextConfig = {
       { source: '/zag-matrix/act', destination: '/zag-matrix', permanent: true },
       { source: '/zag-matrix/gem', destination: '/zag-matrix', permanent: true },
       { source: '/zag-collective', destination: '/blog', permanent: true },
+    ]
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: getSecurityHeaders(),
+      },
     ]
   },
 }
