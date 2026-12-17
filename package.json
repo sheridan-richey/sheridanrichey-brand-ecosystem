@@ -26,6 +26,7 @@
     "slack:final-cleanup": "node scripts/slack-automation-final.js cleanup",
     "slack:final-update": "node scripts/slack-automation-final.js update",
     "slack:welcome": "node scripts/post-welcome-messages.js post",
+    "test:unit": "cd website && npm run test:unit",
     "test:e2e": "cd website && npm run test:e2e",
     "test:e2e:ui": "cd website && npm run test:e2e:ui",
     "test:e2e:debug": "cd website && npm run test:e2e:debug",
