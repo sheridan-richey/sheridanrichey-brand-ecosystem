@@ -86,6 +86,10 @@ jobs:
         run: npm ci
         working-directory: website
 
+      - name: Run contact API unit tests
+        run: npm run test:unit
+        working-directory: website
+
       - name: Build website
         run: npm run build
         working-directory: website
