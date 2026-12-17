@@ -1,20 +1,29 @@
 name: Deploy to Vercel
 
+# Production: push to main only (uses VERCEL_TOKEN).
+# Previews: same-repository pull requests targeting main (fork PRs excluded — no secrets).
 on:
   push:
-    branches: [main, newsletter-integration, github-actions-deployment, feature/*]
+    branches: [main]
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.1.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           cache: 'npm'
@@ -49,7 +58,7 @@ jobs:
 
           echo "Deploying from repo root $(pwd); Vercel project root directory should be website/ in dashboard."
           set +e
-          npx vercel@latest deploy \
+          npx vercel@69.4.0 deploy \
             --token "$VERCEL_TOKEN" \
             --yes \
             "${PROD_ARGS[@]}" \
