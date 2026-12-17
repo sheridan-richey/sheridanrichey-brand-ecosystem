@@ -102,7 +102,8 @@ export default function ContactForm() {
           message: formData.message,
           newsletterSignup: false,
           communityCode: formData.communityCode,
-          source: searchParams.get('source') || 'contact_page'
+          source: searchParams.get('source') || 'contact_page',
+          _hp_company: '',
         })
       })
 
@@ -113,8 +114,7 @@ export default function ContactForm() {
         return
       }
 
-      const result = await response.json()
-      console.log('Contact form submitted successfully:', result)
+      await response.json()
 
       setSubmitStatus('success')
       setFormData({
@@ -168,6 +168,22 @@ export default function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
+        <div
+          className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <label htmlFor="_hp_company">Company</label>
+          <input
+            type="text"
+            name="_hp_company"
+            id="_hp_company"
+            tabIndex={-1}
+            autoComplete="off"
+            value=""
+            onChange={() => {}}
+            data-testid="contact-honeypot"
+          />
+        </div>
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-phantom font-manrope">
             Name *
