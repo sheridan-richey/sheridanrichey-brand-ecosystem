@@ -18,9 +18,8 @@ export default function HeroSection() {
               Writing on leadership, craft, and the work of building a life that compounds.
             </h1>
             <p className="mt-6 font-manrope text-lg leading-relaxed text-white/90 sm:text-xl">
-              I&apos;m a SaaS executive (CTO at OptConnect), investor at Bring It Forward, and
-              creator of the ZAG Matrix—a lens I use in my own career and share here in long-form
-              essays.
+              I&apos;m a SaaS executive (CTO at OptConnect) and creator of the ZAG Matrix, a lens I
+              use in my own career and share here in long-form essays.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link

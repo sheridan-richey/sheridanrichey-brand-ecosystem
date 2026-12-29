@@ -1,4 +1,4 @@
-import { Award, Building, Lightbulb, TrendingUp } from 'lucide-react'
+import { Award, Building, Lightbulb } from 'lucide-react'
 import Link from 'next/link'
 
 export default function AboutPage() {
@@ -11,8 +11,8 @@ export default function AboutPage() {
               About <span className="gradient-text">Sheridan Richey</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-              SaaS executive, investor, and writer on the intersection of technology leadership
-              and a purposeful next chapter.
+              SaaS executive and writer on the intersection of technology leadership and a purposeful
+              next chapter.
             </p>
             <div className="flex justify-center mt-8">
               <img src="/sheridan-about.jpg" alt="Sheridan Richey" className="rounded-2xl shadow-xl w-64 h-80 object-cover object-top" />
@@ -34,12 +34,6 @@ export default function AboutPage() {
                   AdvancedMD, SirsiDynix, Extensiv, and Henry Schein One. Today I serve as{' '}
                   <strong>CTO at OptConnect</strong>, where I focus on product strategy, AI adoption,
                   and building teams that ship.
-                </p>
-                <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-                  Alongside that role, I co-founded{' '}
-                  <strong>Bring It Forward Investments</strong>—acquiring and operating businesses
-                  whose owners are ready to transition. That operator-investor lens shows up often in
-                  my writing on career moves and compounding growth.
                 </p>
                 <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
                   I developed the <Link href="/zag-matrix" className="text-primary-600 font-semibold hover:text-primary-500">ZAG Matrix</Link>{' '}
@@ -71,13 +65,6 @@ export default function AboutPage() {
                     <div>
                       <h4 className="font-semibold text-phantom font-manrope">OptConnect</h4>
                       <p className="text-graphite font-manrope">Chief Technology Officer</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <TrendingUp className="h-6 w-6 text-primary-600 mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-phantom font-manrope">Bring It Forward</h4>
-                      <p className="text-graphite font-manrope">Co-founder and managing partner</p>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">

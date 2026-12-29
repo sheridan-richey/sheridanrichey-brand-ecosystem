@@ -70,24 +70,6 @@ export default function SpeakingPage() {
               </div>
             </div>
 
-            {/* Entrepreneurship */}
-            <div className="bg-white rounded-2xl shadow-xl border border-smoke p-8">
-              <div className="h-12 w-12 flex items-center justify-center rounded-lg bg-primary-500 mb-6">
-                <TrendingUp className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-bold text-phantom font-manrope mb-4">
-                Building Wealth Through Strategic Investments
-              </h3>
-              <p className="text-graphite font-manrope mb-6">
-                How to leverage your tech career to build passive income streams and 
-                achieve financial independence through Bring It Forward Investments.
-              </p>
-              <div className="text-sm text-graphite font-manrope">
-                <p><strong>Duration:</strong> 30-45 minutes</p>
-                <p><strong>Audience:</strong> High-earning professionals, investors</p>
-              </div>
-            </div>
-
             {/* Personal Transformation */}
             <div className="bg-white rounded-2xl shadow-xl border border-smoke p-8">
               <div className="h-12 w-12 flex items-center justify-center rounded-lg bg-primary-500 mb-6">
@@ -158,19 +140,13 @@ export default function SpeakingPage() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary-500 font-manrope mb-2">50+</div>
-              <p className="text-graphite font-manrope">Speaking Engagements</p>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary-500 font-manrope mb-2">10,000+</div>
-              <p className="text-graphite font-manrope">Audience Members</p>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary-500 font-manrope mb-2">4.9/5</div>
-              <p className="text-graphite font-manrope">Average Rating</p>
-            </div>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-lg leading-8 text-graphite font-manrope">
+              I&apos;ve spoken at about half a dozen user conferences, including as part of the
+              keynote, and led breakout sessions for groups from a few hundred to more than 1,000.
+              For about 15 years, I&apos;ve also spoken regularly at company and department all-hands
+              meetings of 100 to 300 people.
+            </p>
           </div>
         </div>
       </section>

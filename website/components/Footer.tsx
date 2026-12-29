@@ -42,7 +42,6 @@ export default function Footer() {
                   <li><Link href="/blog" className="text-sm leading-6 text-smoke hover:text-white transition-colors">Blog</Link></li>
                   <li><Link href="/about" className="text-sm leading-6 text-smoke hover:text-white transition-colors">About</Link></li>
                   <li><Link href="/contact" className="text-sm leading-6 text-smoke hover:text-white transition-colors">Contact</Link></li>
-                  <li><Link href="/speaking" className="text-sm leading-6 text-smoke hover:text-white transition-colors">Speaking</Link></li>
                 </ul>
               </div>
               <div className="mt-10 md:mt-0">

@@ -25,9 +25,9 @@ test.describe('Blog-first public surface', () => {
     }
   });
 
-  test('speaking is discoverable from footer only', async ({ page }) => {
+  test('speaking is hidden from footer and header nav', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('footer a[href="/speaking"]').first()).toBeVisible();
+    await expect(page.locator('footer a[href="/speaking"]')).toHaveCount(0);
     await expect(page.locator('nav[aria-label="Global"] a[href="/speaking"]')).toHaveCount(0);
   });
 });
