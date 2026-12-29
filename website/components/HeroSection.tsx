@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
+import { SUBSTACK_HOME_URL } from '@/lib/substack'
 
 /**
- * Blog-led homepage hero: short introduction with paths to writing and context.
+ * Homepage hero aligned with the Substack show positioning.
  */
 export default function HeroSection() {
   return (
@@ -11,46 +13,43 @@ export default function HeroSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 sm:py-28 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="font-manrope text-sm font-semibold uppercase tracking-wide text-primary-100">
-              Sheridan Richey
-            </p>
             <h1 className="mt-4 font-manrope text-4xl font-bold leading-tight text-white sm:text-5xl">
-              Writing on leadership, craft, and the work of building a life that compounds.
+              What&apos;s working, what&apos;s not, and what I need for this moment in time.
             </h1>
             <p className="mt-6 font-manrope text-lg leading-relaxed text-white/90 sm:text-xl">
-              I&apos;m a SaaS executive (CTO at OptConnect) and creator of the ZAG Matrix, a lens I
-              use in my own career and share here in long-form essays.
+              I&apos;m Sheridan Richey. I&apos;m 55, I&apos;m a CTO, and I test ideas for living the
+              next 30 years well. Then I tell you what held up.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/blog"
+              <a
+                href={SUBSTACK_HOME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center rounded-lg bg-white px-6 py-3 font-manrope text-base font-semibold text-primary-600 shadow-sm transition-colors hover:bg-cloud"
               >
-                Read the blog
+                Watch the latest
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+              </a>
               <Link
                 href="/about"
                 className="font-manrope text-base font-semibold text-white/95 underline-offset-4 hover:underline"
               >
                 About me
               </Link>
-              <Link
-                href="/zag-matrix"
-                className="font-manrope text-base font-semibold text-primary-100 underline-offset-4 hover:text-white hover:underline"
-              >
-                ZAG overview
-              </Link>
             </div>
           </div>
           <div className="flex justify-center lg:justify-end">
             <div className="relative w-full max-w-sm overflow-hidden rounded-2xl shadow-2xl">
-              <img
-                src="/sheridan-headshot.jpg"
+              <Image
+                src="/images/sheridan-website-photo.jpg"
                 alt="Sheridan Richey"
-                className="h-80 w-full object-cover object-top sm:h-96"
+                width={1200}
+                height={1500}
+                priority
+                className="h-80 w-full object-cover object-center sm:h-96"
+                sizes="(max-width: 1024px) 100vw, 384px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
             </div>
           </div>
         </div>

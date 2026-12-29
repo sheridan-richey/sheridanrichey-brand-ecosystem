@@ -42,10 +42,10 @@ test.describe('Primary navigation CTAs', () => {
     await expect(page.locator('footer a[href="/resources"]')).toHaveCount(0);
   });
 
-  test('homepage hero should link to blog', async ({ page }) => {
+  test('homepage hero should link to Substack', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: /Read the blog/i }).first().click();
-    await expect(page).toHaveURL(/\/blog/);
+    const watchLatest = page.getByRole('link', { name: /Watch the latest/i });
+    await expect(watchLatest).toHaveAttribute('href', 'https://sheridanrichey.substack.com');
   });
 
   test('about page should link to blog and contact', async ({ page }) => {

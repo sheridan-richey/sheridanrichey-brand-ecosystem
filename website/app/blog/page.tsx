@@ -1,6 +1,7 @@
 import BlogCard, { BlogCardPost } from '@/components/BlogCard'
 import ZagMatrixSidebar from '@/components/ZagMatrixSidebar'
 import { getAllPosts } from '@/lib/posts'
+import { SUBSTACK_HOME_URL } from '@/lib/substack'
 import { ArrowRight, Calendar, Tag } from 'lucide-react'
 import Link from 'next/link'
 
@@ -39,9 +40,20 @@ export default function BlogPage() {
                 </div>
               </div>
             </div>
+            <p className="font-manrope text-lg md:text-xl text-graphite/90 mb-6">
+              <a
+                href={SUBSTACK_HOME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary-600 hover:text-primary-500"
+              >
+                New stories are on Substack.
+              </a>{' '}
+              These are the older ones.
+            </p>
             <h1 className="font-manrope text-4xl md:text-5xl font-bold text-phantom mb-4">The ZAG Blog</h1>
             <p className="font-manrope text-lg md:text-xl text-graphite/90">
-              One framework, three pillars—written for technologists who want signal, not noise.
+              One framework, three pillars. Written for technologists who want signal, not noise.
             </p>
           </div>
         </div>

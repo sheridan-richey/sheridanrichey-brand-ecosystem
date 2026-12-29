@@ -25,8 +25,8 @@ test.describe('Part A handoff checks', () => {
 
   test('homepage latest section shows three newest posts by title', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Sleep Over Everything' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'The Learning Tour' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'The Number That Started It All' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Sleep Over Everything/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /The Learning Tour/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /The Number That Started It All/i })).toBeVisible();
   });
 });

@@ -14,7 +14,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-smoke text-sm leading-6">
-              Essays and frameworks for technologists navigating purpose, momentum, and mastery.
+              Testing how to live the next 30 years well.
             </p>
             <div className="flex flex-col space-y-3 text-sm">
               <a

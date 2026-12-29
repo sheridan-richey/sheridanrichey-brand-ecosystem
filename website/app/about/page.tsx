@@ -15,7 +15,11 @@ export default function AboutPage() {
               next chapter.
             </p>
             <div className="flex justify-center mt-8">
-              <img src="/sheridan-about.jpg" alt="Sheridan Richey" className="rounded-2xl shadow-xl w-64 h-80 object-cover object-top" />
+              <img
+                src="/images/sheridan-website-photo.jpg"
+                alt="Sheridan Richey"
+                className="rounded-2xl shadow-xl w-64 h-80 object-cover object-center"
+              />
             </div>
           </div>
         </div>

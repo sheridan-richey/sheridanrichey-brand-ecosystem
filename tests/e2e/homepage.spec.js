@@ -11,20 +11,20 @@ test.describe('Homepage Functionality', () => {
     await expect(page.locator('h1')).not.toHaveText(/404/i);
   });
 
-  test('homepage should have blog-led hero section', async ({ page }) => {
+  test('homepage should have Substack-led hero section', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('link', { name: /Read the blog/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Watch the latest/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /About me/i })).toBeVisible();
   });
 
-  test('homepage should have latest insights section', async ({ page }) => {
+  test('homepage should have latest stories section', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { name: /Latest from the blog/i })).toBeVisible();
-    const latestCards = page.locator('main article');
-    await expect(latestCards.first()).toBeVisible();
-    expect(await latestCards.count()).toBeGreaterThanOrEqual(1);
+    await expect(page.getByRole('heading', { name: 'Latest stories' })).toBeVisible();
+    await expect(page.getByText("The latest things I'm testing.")).toBeVisible();
+    const storyLinks = page.locator('main a[href^="/blog/"]');
+    expect(await storyLinks.count()).toBeGreaterThanOrEqual(1);
   });
 
   test('homepage should not promote newsletter signup', async ({ page }) => {
@@ -34,11 +34,11 @@ test.describe('Homepage Functionality', () => {
     await expect(newsletterLinks).toHaveCount(0);
   });
 
-  test('homepage CTAs should link to blog and about', async ({ page }) => {
+  test('homepage Get in touch should link to contact', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('link', { name: /Read the blog/i }).first().click();
-    await expect(page).toHaveURL(/\/blog/);
+    await page.getByRole('link', { name: /Get in touch/i }).click();
+    await expect(page).toHaveURL(/\/contact/);
   });
 
   test('homepage should be responsive', async ({ page }) => {
