@@ -8,4 +8,4 @@ export const SUBSTACK_EMBED_URL = 'https://sheridanrichey.substack.com/embed'
  * When false, the site shows a labeled placeholder instead of the embed iframe
  * until the publication exists and Sheridan approves turning it on.
  */
-export const SUBSTACK_EMBED_ENABLED = false
+export const SUBSTACK_EMBED_ENABLED = true

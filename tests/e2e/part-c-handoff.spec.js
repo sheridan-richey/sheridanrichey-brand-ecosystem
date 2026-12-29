@@ -12,10 +12,13 @@ test.describe('Part C handoff checks', () => {
     await expect(page.getByRole('link', { name: /ZAG overview/i })).toHaveCount(0);
   });
 
-  test('signup section shows placeholder until Substack is live', async ({ page }) => {
+  test('signup section shows Substack embed iframe', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Get the next one by email' })).toBeVisible();
-    await expect(page.getByTestId('substack-signup-placeholder')).toBeVisible();
+    const iframe = page.getByTestId('substack-signup-iframe').first();
+    await expect(iframe).toBeVisible();
+    await expect(iframe).toHaveAttribute('src', 'https://sheridanrichey.substack.com/embed');
+    await expect(page.getByTestId('substack-signup-placeholder')).toHaveCount(0);
   });
 
   test('latest stories section uses new subtitle', async ({ page }) => {
@@ -32,9 +35,14 @@ test.describe('Part C handoff checks', () => {
     );
   });
 
-  test('blog post includes compact signup block', async ({ page }) => {
+  test('blog post includes compact Substack embed', async ({ page }) => {
     await page.goto('/blog/sleep-over-everything');
-    await expect(page.getByTestId('substack-signup-placeholder')).toBeVisible();
+    const embed = page.getByTestId('substack-signup-embed');
+    await expect(embed).toBeVisible();
+    await expect(embed.getByTestId('substack-signup-iframe')).toHaveAttribute(
+      'src',
+      'https://sheridanrichey.substack.com/embed'
+    );
   });
 
   test('document title matches handoff SEO copy', async ({ page }) => {

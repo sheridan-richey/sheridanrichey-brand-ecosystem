@@ -28,14 +28,19 @@ export default function SubstackSignup({ className = '', variant = 'default' }: 
         </p>
 
         {SUBSTACK_EMBED_ENABLED ? (
-          <div className="mt-8 flex justify-center">
+          <div
+            className={`mt-8 flex justify-center ${isCompact ? '' : 'px-0'}`}
+            data-testid="substack-signup-embed"
+          >
             <iframe
               src={SUBSTACK_EMBED_URL}
               title="Subscribe on Substack"
-              className="w-full max-w-md rounded-lg border border-smoke"
-              height={150}
-              style={{ border: '1px solid #EEE', background: 'white' }}
+              className="w-full max-w-[480px] rounded-lg border border-smoke bg-white"
+              height={isCompact ? 180 : 220}
+              style={{ border: '1px solid #e5e5e5', background: 'white', minHeight: isCompact ? 180 : 220 }}
               referrerPolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              data-testid="substack-signup-iframe"
             />
           </div>
         ) : (
