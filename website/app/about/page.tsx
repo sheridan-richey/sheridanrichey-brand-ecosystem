@@ -1,5 +1,27 @@
 import { Award, Building, Lightbulb } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
+
+const aboutTitle = "About Sheridan Richey | What's Working, What's Not"
+const aboutDescription =
+  "Sheridan Richey is a CTO with 20+ years in software. He tests how AI can help us live better, more human lives, and shares what's working and what's not."
+
+export const metadata: Metadata = {
+  title: { absolute: aboutTitle },
+  description: aboutDescription,
+  openGraph: {
+    title: aboutTitle,
+    description: aboutDescription,
+    url: 'https://sheridanrichey.com/about',
+    siteName: 'Sheridan Richey',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: aboutTitle,
+    description: aboutDescription,
+  },
+}
 
 export default function AboutPage() {
   return (
@@ -11,8 +33,8 @@ export default function AboutPage() {
               About <span className="gradient-text">Sheridan Richey</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-              SaaS executive and writer on the intersection of technology leadership and a purposeful
-              next chapter.
+              I&apos;m 55, and I&apos;m a CTO. I test how AI can help us live better, more human lives. Then I tell you
+              what&apos;s working and what&apos;s not.
             </p>
             <div className="flex justify-center mt-8">
               <img
@@ -40,6 +62,11 @@ export default function AboutPage() {
                   and building teams that ship.
                 </p>
                 <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
+                  AI is now part of how I work and how I live. It&apos;s helped me build a health plan I&apos;d stick
+                  with, learn a new company faster, and make a gift for someone I love. It does a lot of the homework.
+                  The listening, the choices, and the hard work are still mine.
+                </p>
+                <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
                   I developed the <Link href="/zag-matrix" className="text-primary-600 font-semibold hover:text-primary-500">ZAG Matrix</Link>{' '}
                   (ZEN, ACT, GEM) as a practical way to think about clarity, momentum, and mastery when
                   conventional success stops feeling like enough. The blog is where I explore those
@@ -57,6 +84,15 @@ export default function AboutPage() {
               <div className="card">
                 <h3 className="text-xl font-semibold text-phantom font-manrope mb-4">At a glance</h3>
                 <div className="space-y-4">
+                  <div className="flex items-start space-x-3">
+                    <Award className="h-6 w-6 text-primary-600 mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-semibold text-phantom font-manrope">What I test</h4>
+                      <p className="text-graphite font-manrope">
+                        Health, work, time, and relationships, and where AI helps with each.
+                      </p>
+                    </div>
+                  </div>
                   <div className="flex items-start space-x-3">
                     <Award className="h-6 w-6 text-primary-600 mt-1 flex-shrink-0" />
                     <div>

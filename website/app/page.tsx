@@ -1,3 +1,4 @@
+import AiHumanPartSection from '@/components/AiHumanPartSection'
 import HeroSection from '@/components/HeroSection'
 import LatestStories from '@/components/LatestStories'
 import SubstackSignup from '@/components/SubstackSignup'
@@ -8,6 +9,7 @@ export default function HomePage() {
     <div className="min-h-screen">
       <HeroSection />
       <SubstackSignup />
+      <AiHumanPartSection />
       <LatestStories />
       <section className="border-t border-smoke bg-primary-500 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">

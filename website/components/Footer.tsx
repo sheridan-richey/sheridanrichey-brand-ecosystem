@@ -14,7 +14,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-smoke text-sm leading-6">
-              Testing how to live the next 30 years well.
+              Testing how AI can help us live better, more human lives.
             </p>
             <div className="flex flex-col space-y-3 text-sm">
               <a
