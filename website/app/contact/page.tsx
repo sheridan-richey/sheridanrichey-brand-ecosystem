@@ -1,5 +1,5 @@
 import ContactForm from '@/components/ContactForm'
-import { Calendar, Mail, MessageSquare } from 'lucide-react'
+import { Mail, MessageSquare } from 'lucide-react'
 import { Suspense } from 'react'
 
 export default function ContactPage() {
@@ -65,19 +65,6 @@ export default function ContactPage() {
                       <p className="text-graphite font-manrope group-hover:text-primary-500 transition-colors">
                         linkedin.com/in/sheridanrichey
                       </p>
-                    </div>
-                  </a>
-
-                  <a
-                    href="/speaking"
-                    className="flex items-center space-x-4 p-3 rounded-lg hover:bg-cloud transition-all duration-200 group"
-                  >
-                    <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-primary-500 group-hover:bg-primary-600 transition-colors">
-                      <Calendar className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-phantom font-manrope group-hover:text-primary-500 transition-colors">Speaking</h3>
-                      <p className="text-graphite font-manrope group-hover:text-primary-500 transition-colors">Available for conferences and events</p>
                     </div>
                   </a>
                 </div>

@@ -8,6 +8,11 @@ test.describe('Part A handoff checks', () => {
     await expect(footerSpeaking).toHaveCount(0);
   });
 
+  test('contact page should not link to speaking', async ({ page }) => {
+    await page.goto('/contact');
+    await expect(page.locator('main a[href="/speaking"]')).toHaveCount(0);
+  });
+
   test('speaking page should have noindex robots meta', async ({ page }) => {
     await page.goto('/speaking');
     const robots = page.locator('meta[name="robots"]');
