@@ -5,7 +5,7 @@ test.describe('Part C handoff checks', () => {
   test('homepage hero links to Substack and About', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'I test how AI can help us live better, more human lives.'
+      'I test how AI can help us live better and actually be more human.'
     );
     await expect(page.getByRole('link', { name: /Watch the latest/i })).toHaveAttribute(
       'href',
@@ -77,7 +77,7 @@ test.describe('Part C handoff checks', () => {
   test('signup section shows Substack embed iframe', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Get the next one by email' })).toBeVisible();
-    await expect(page.getByText('What I tried, where AI helped, and where it didn')).toBeVisible();
+    await expect(page.getByText('A short video about once a month. What I tried, where AI helped, and where it didn')).toBeVisible();
     const iframe = page.getByTestId('substack-signup-iframe').first();
     await expect(iframe).toBeVisible();
     await expect(iframe).toHaveAttribute('src', 'https://sheridanrichey.substack.com/embed');
@@ -112,14 +112,14 @@ test.describe('Part C handoff checks', () => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Sheridan Richey \| What's Working, What's Not/);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('test how AI can help us live better, more human lives');
+    expect(description).toContain('test how AI can help us live better and actually be more human');
   });
 
   test('about page title matches handoff SEO copy', async ({ page }) => {
     await page.goto('/about');
     await expect(page).toHaveTitle("About Sheridan Richey | What's Working, What's Not");
     const aboutDescription =
-      "Sheridan Richey is a CTO with 20+ years in software. He tests how AI can help us live better, more human lives, and shares what's working and what's not.";
+      "Sheridan Richey is a CTO with 20+ years in software. He tests how AI can help us live better and actually be more human, and shares what's working and what's not.";
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', aboutDescription);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', aboutDescription);
     await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', aboutDescription);

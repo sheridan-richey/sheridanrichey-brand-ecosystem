@@ -24,7 +24,7 @@ export default function SubstackSignup({ className = '', variant = 'default' }: 
           Get the next one by email
         </h2>
         <p className={`font-manrope text-graphite ${isCompact ? 'text-base mb-6' : 'mt-4 text-lg'}`}>
-          A five-minute video most weeks. What I tried, where AI helped, and where it didn&apos;t.
+          A short video about once a month. What I tried, where AI helped, and where it didn&apos;t.
         </p>
 
         {SUBSTACK_EMBED_ENABLED ? (

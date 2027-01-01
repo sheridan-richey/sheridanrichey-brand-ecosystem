@@ -13,7 +13,7 @@ export const authors: Record<string, Author> = {
     id: 'sheridan-richey',
     name: 'Sheridan Richey',
     title: 'Founder & Chief Strategist',
-    bio: 'Sheridan Richey is a CTO who tests how AI can help us live better, more human lives.',
+    bio: 'Sheridan Richey is a CTO who tests how AI can help us live better and actually be more human.',
     headshot: '/assets/images/contributors/sheridan-richey.jpg',
     linkedin: 'https://linkedin.com/in/sheridanrichey'
   },

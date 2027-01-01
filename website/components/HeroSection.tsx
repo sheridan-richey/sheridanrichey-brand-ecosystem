@@ -14,7 +14,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <h1 className="mt-4 font-manrope text-4xl font-bold leading-tight text-white sm:text-5xl">
-              I test how AI can help us live better, more human lives.
+              I test how AI can help us live better and actually be more human.
             </h1>
             <p className="mt-6 font-manrope text-lg leading-relaxed text-white/90 sm:text-xl">
               I&apos;m Sheridan Richey. I&apos;m 55, and I&apos;m a CTO. I try things in my own life, with AI and
@@ -46,7 +46,7 @@ export default function HeroSection() {
                 width={1200}
                 height={1500}
                 priority
-                className="h-80 w-full object-cover object-center sm:h-96"
+                className="h-80 w-full object-cover object-top sm:h-96"
                 sizes="(max-width: 1024px) 100vw, 384px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />

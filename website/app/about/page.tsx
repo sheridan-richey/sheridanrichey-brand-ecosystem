@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 const aboutTitle = "About Sheridan Richey | What's Working, What's Not"
 const aboutDescription =
-  "Sheridan Richey is a CTO with 20+ years in software. He tests how AI can help us live better, more human lives, and shares what's working and what's not."
+  "Sheridan Richey is a CTO with 20+ years in software. He tests how AI can help us live better and actually be more human, and shares what's working and what's not."
 
 export const metadata: Metadata = {
   title: { absolute: aboutTitle },
@@ -33,14 +33,14 @@ export default function AboutPage() {
               About <span className="gradient-text">Sheridan Richey</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-              I&apos;m 55, and I&apos;m a CTO. I test how AI can help us live better, more human lives. Then I tell you
-              what&apos;s working and what&apos;s not.
+              I&apos;m 55, and I&apos;m a CTO. I test how AI can help us live better and actually be more human. Then I
+              tell you what&apos;s working and what&apos;s not.
             </p>
             <div className="flex justify-center mt-8">
               <img
                 src="/images/sheridan-website-photo.jpg"
                 alt="Sheridan Richey"
-                className="rounded-2xl shadow-xl w-64 h-80 object-cover object-center"
+                className="rounded-2xl shadow-xl w-64 h-80 object-cover object-top"
               />
             </div>
           </div>
