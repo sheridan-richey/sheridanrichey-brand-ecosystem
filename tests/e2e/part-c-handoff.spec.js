@@ -15,6 +15,38 @@ test.describe('Part C handoff checks', () => {
     await expect(page.getByRole('link', { name: /ZAG overview/i })).toHaveCount(0);
   });
 
+  test('latest episode section sits between hero and signup', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'My Word for 2027 Is Younger' })).toBeVisible();
+    await expect(
+      page.getByText("What worked and what didn't in my year of Architect, and where AI helped.")
+    ).toBeVisible();
+    const disabledWatch = page.locator('[data-testid="latest-episode-section"] [aria-disabled="true"]');
+    await expect(disabledWatch).toHaveText(/Watch/);
+
+    const order = await page.evaluate(() => {
+      const hero = document.querySelector('h1');
+      const episode = document.querySelector('[data-testid="latest-episode-section"]');
+      const signup = document.querySelector('[data-testid="substack-signup-embed"], [data-testid="substack-signup-placeholder"]');
+      const top = (el) => (el ? el.getBoundingClientRect().top : NaN);
+      return {
+        hero: top(hero),
+        episode: top(episode),
+        signup: top(signup?.closest('section') ?? signup),
+      };
+    });
+    expect(order.hero).toBeLessThan(order.episode);
+    expect(order.episode).toBeLessThan(order.signup);
+  });
+
+  test('homepage og:image points at WWWN share PNG', async ({ page }) => {
+    await page.goto('/');
+    const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(ogImage).toBe('https://sheridanrichey.com/images/wwwn-share-1200x630.png');
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+  });
+
   test('AI human part section sits between signup and latest stories', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'AI helped. The human part was still mine.' })).toBeVisible();

@@ -1,13 +1,36 @@
+import type { Metadata } from 'next'
 import AiHumanPartSection from '@/components/AiHumanPartSection'
 import HeroSection from '@/components/HeroSection'
+import LatestEpisodeSection from '@/components/LatestEpisodeSection'
 import LatestStories from '@/components/LatestStories'
 import SubstackSignup from '@/components/SubstackSignup'
+import { LATEST_EPISODE_OG_IMAGE, SITE_CANONICAL_URL } from '@/data/latest-episode'
 import Link from 'next/link'
+
+const ogImageUrl = `${SITE_CANONICAL_URL}${LATEST_EPISODE_OG_IMAGE.path}`
+
+export const metadata: Metadata = {
+  openGraph: {
+    images: [
+      {
+        url: ogImageUrl,
+        width: LATEST_EPISODE_OG_IMAGE.width,
+        height: LATEST_EPISODE_OG_IMAGE.height,
+        alt: LATEST_EPISODE_OG_IMAGE.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [ogImageUrl],
+  },
+}
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
       <HeroSection />
+      <LatestEpisodeSection />
       <SubstackSignup />
       <AiHumanPartSection />
       <LatestStories />
