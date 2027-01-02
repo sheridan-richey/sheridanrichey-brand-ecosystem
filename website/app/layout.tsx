@@ -12,12 +12,14 @@ const manrope = Manrope({
   display: 'swap',
 })
 
+const siteTitle = "Sheridan Richey | What's Working, What's Not"
+const siteDescription =
+  "I'm 55, I'm a CTO, and I test how AI can help us live better and actually be more human. Then I tell you what's working and what's not."
+
 export const metadata: Metadata = {
-  title: 'Sheridan Richey — Essays on leadership, craft, and the ZAG Matrix',
-  description:
-    'Blog and frameworks for technologists navigating clarity, momentum, and mastery. Writing from Sheridan Richey on leadership, career, and the ZAG Matrix.',
-  keywords:
-    'Sheridan Richey, ZAG Matrix, technologist, leadership, career, blog, ZEN ACT GEM',
+  title: siteTitle,
+  description: siteDescription,
+  keywords: 'Sheridan Richey, CTO, health, leadership, Substack, living well',
   authors: [{ name: 'Sheridan Richey' }],
   creator: 'Sheridan Richey',
   icons: {
@@ -26,16 +28,16 @@ export const metadata: Metadata = {
     apple: '/favicon.svg',
   },
   openGraph: {
-    title: 'Sheridan Richey — Essays on leadership and the ZAG Matrix',
-    description: 'Blog and frameworks for technologists navigating clarity, momentum, and mastery.',
+    title: siteTitle,
+    description: siteDescription,
     url: 'https://sheridanrichey.com',
     siteName: 'Sheridan Richey',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sheridan Richey — Essays on leadership and the ZAG Matrix',
-    description: 'Blog and frameworks for technologists navigating clarity, momentum, and mastery.',
+    title: siteTitle,
+    description: siteDescription,
   },
 }
 

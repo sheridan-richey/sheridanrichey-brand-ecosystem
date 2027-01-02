@@ -1,29 +1,51 @@
+import type { Metadata } from 'next'
+import AiHumanPartSection from '@/components/AiHumanPartSection'
 import HeroSection from '@/components/HeroSection'
-import LatestInsights from '@/components/LatestInsights'
+import LatestEpisodeSection from '@/components/LatestEpisodeSection'
+import LatestStories from '@/components/LatestStories'
+import SubstackSignup from '@/components/SubstackSignup'
+import { LATEST_EPISODE_OG_IMAGE, SITE_CANONICAL_URL } from '@/data/latest-episode'
 import Link from 'next/link'
+
+const ogImageUrl = `${SITE_CANONICAL_URL}${LATEST_EPISODE_OG_IMAGE.path}`
+
+export const metadata: Metadata = {
+  openGraph: {
+    images: [
+      {
+        url: ogImageUrl,
+        width: LATEST_EPISODE_OG_IMAGE.width,
+        height: LATEST_EPISODE_OG_IMAGE.height,
+        alt: LATEST_EPISODE_OG_IMAGE.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [ogImageUrl],
+  },
+}
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
       <HeroSection />
-      <LatestInsights
-        title="Latest from the blog"
-        subtitle="Signal over noise—essays on clarity, momentum, and mastery for technologists."
-        postCount={3}
-      />
-      <section className="border-t border-smoke bg-light-bg py-16 sm:py-20">
+      <LatestEpisodeSection />
+      <SubstackSignup />
+      <AiHumanPartSection />
+      <LatestStories />
+      <section className="border-t border-smoke bg-primary-500 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
-          <p className="font-manrope text-lg text-graphite">
-            Want to go deeper on the framework behind these posts?{' '}
-            <Link href="/zag-matrix" className="font-semibold text-primary-600 hover:text-primary-500">
-              Read the ZAG Matrix overview
-            </Link>
-            {' '}or{' '}
-            <Link href="/contact" className="font-semibold text-primary-600 hover:text-primary-500">
-              get in touch
-            </Link>
-            .
-          </p>
+          <h2 className="font-manrope text-3xl font-bold text-white sm:text-4xl">
+            Tell me what&apos;s working for you.
+          </h2>
+          <p className="mt-4 font-manrope text-lg text-white/90">I read every note.</p>
+          <Link
+            href="/contact"
+            className="mt-8 inline-flex items-center rounded-lg bg-white px-6 py-3 font-manrope text-base font-semibold text-primary-600 shadow-sm transition-colors hover:bg-cloud"
+          >
+            Get in touch
+          </Link>
         </div>
       </section>
     </div>

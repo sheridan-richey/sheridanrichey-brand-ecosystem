@@ -1,4 +1,5 @@
 import AboutAuthor from '@/components/AboutAuthor'
+import SubstackSignup from '@/components/SubstackSignup'
 import { CTAButtonLink } from '@/components/ui/cta-button'
 import { getAuthor } from '@/data/authors'
 import { getPostBySlug, getAllPosts } from '@/lib/posts'
@@ -204,6 +205,8 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
         </div>
 
         <AboutAuthor author={author} />
+
+        <SubstackSignup variant="compact" className="mt-12" />
 
         <div className="mt-12 border-t border-smoke pt-8">
           <div className="mb-4 flex items-center gap-2">

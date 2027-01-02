@@ -50,6 +50,7 @@ function buildContentSecurityPolicy(options = {}) {
     "manifest-src 'self'",
     "media-src 'self'",
     "worker-src 'self' blob:",
+    "frame-src 'self' https://sheridanrichey.substack.com",
   ]
 
   return directives.join('; ')

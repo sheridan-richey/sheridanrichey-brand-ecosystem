@@ -21,6 +21,8 @@ test.describe('HTTP security headers', () => {
     expect(csp).toBeTruthy();
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("connect-src 'self'");
+    expect(csp).toContain('frame-src');
+    expect(csp).toContain('https://sheridanrichey.substack.com');
 
     expect(headers['access-control-allow-origin']).not.toBe('*');
   });

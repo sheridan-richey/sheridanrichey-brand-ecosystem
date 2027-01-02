@@ -27,22 +27,15 @@ test.describe('ZAG Matrix Page', () => {
     }
   });
 
-  test('ZAG Matrix should be accessible from homepage', async ({ page }) => {
+  test('ZAG Matrix should be accessible from homepage footer', async ({ page }) => {
     await page.goto('/');
-    
-    // Look for ZAG Matrix links on homepage
-    const zagLinks = page.locator('a[href="/zag-matrix"], a:has-text("ZAG"), a:has-text("Matrix")');
-    
-    if (await zagLinks.count() > 0) {
-      await expect(zagLinks.first()).toBeVisible();
-      
-      // Click ZAG Matrix link
-      await zagLinks.first().click();
-      
-      // Verify we're on ZAG Matrix page
-      await expect(page).toHaveURL(/.*zag-matrix/);
-      await expect(page.locator('h1').first()).toBeVisible();
-      await expect(page.locator('main')).toBeVisible();
-    }
+
+    const footerLink = page.locator('footer a[href="/zag-matrix"]').first();
+    await expect(footerLink).toBeVisible();
+    await footerLink.click();
+
+    await expect(page).toHaveURL(/.*zag-matrix/);
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(page.locator('main')).toBeVisible();
   });
 }); 
