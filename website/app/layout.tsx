@@ -57,7 +57,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <Analytics />
+        <Analytics mode="production" />
       </body>
     </html>
   )
