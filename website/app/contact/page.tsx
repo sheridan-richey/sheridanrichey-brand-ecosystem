@@ -12,8 +12,7 @@ export default function ContactPage() {
               Let&apos;s <span className="text-primary-500">Connect</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-              Coaching inquiries, speaking requests, or a thoughtful note—I read everything that
-              lands here.
+              Tell me what&apos;s working for you, what isn&apos;t, or just say hello. I read every note.
             </p>
           </div>
         </div>
@@ -31,8 +30,7 @@ export default function ContactPage() {
                   Get in Touch
                 </h2>
                 <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-                  Whether you&apos;re exploring executive coaching, booking a talk, or following up
-                  on something you read on the blog, I&apos;d like to hear from you.
+                  Email is the best way to reach me. LinkedIn works too.
                 </p>
 
                 <div className="mt-10 space-y-6">

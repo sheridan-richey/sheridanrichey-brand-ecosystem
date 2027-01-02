@@ -18,7 +18,6 @@ export type BlogCardPost = {
   featured?: boolean;
   author?: {
     name: string;
-    title: string;
   };
 };
 
@@ -43,8 +42,6 @@ export default function BlogCard({ post }: { post: BlogCardPost }) {
             <div className="flex items-center gap-2 text-graphite mb-4">
               <User className="h-4 w-4" />
               <span className="font-manrope text-sm font-medium">{post.author.name}</span>
-              <span className="font-manrope text-xs text-graphite">•</span>
-              <span className="font-body text-xs">{post.author.title}</span>
             </div>
           )}
           <div className="flex items-center justify-between mt-auto">

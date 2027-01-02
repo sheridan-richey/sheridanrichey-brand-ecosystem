@@ -152,9 +152,6 @@ export default function ContactForm() {
         <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
           <p className="text-green-800 font-medium">
             Thank you! Your message has been sent successfully. I&apos;ll get back to you soon.
-            {formData.subject === 'Speaking Engagement' && (
-              <span className="block mt-2">I&apos;ll review your speaking inquiry and get back to you within 24 hours.</span>
-            )}
           </p>
         </div>
       )}
@@ -241,9 +238,6 @@ export default function ContactForm() {
             {formData.communityCode && (
               <option value="Community Access Request">Community Access Request</option>
             )}
-            <option value="Executive Coaching">Executive Coaching</option>
-            <option value="Speaking Engagement">Speaking Engagement</option>
-            <option value="ZAG Matrix Workshop">ZAG Matrix Workshop</option>
             <option value="Partnership Opportunity">Partnership Opportunity</option>
             <option value="General Inquiry">General Inquiry</option>
           </select>
@@ -265,7 +259,7 @@ export default function ContactForm() {
             className={`mt-2 block w-full rounded-md border px-3 py-2 text-phantom placeholder-graphite focus:outline-none focus:ring-primary-500 font-manrope ${
               errors.message ? 'border-red-300 focus:border-red-500' : 'border-smoke focus:border-primary-500'
             }`}
-            placeholder="Tell me about your situation and how I can help..."
+            placeholder="What's working, what isn't, or just say hello."
           />
           {errors.message && (
             <p className="mt-1 text-sm text-red-600">{errors.message}</p>

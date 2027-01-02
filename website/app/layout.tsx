@@ -14,7 +14,7 @@ const manrope = Manrope({
 
 const siteTitle = "Sheridan Richey | What's Working, What's Not"
 const siteDescription =
-  "I'm 55, I'm a CTO, and I test how AI can help us live better and actually be more human. Then I tell you what's working and what's not."
+  "I'm exploring how to live better and actually be more human, with a little help from AI. I share what's working and what's not."
 
 export const metadata: Metadata = {
   title: siteTitle,

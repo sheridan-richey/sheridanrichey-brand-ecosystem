@@ -4,6 +4,7 @@ import { CTAButtonLink } from '@/components/ui/cta-button'
 import { getAuthor } from '@/data/authors'
 import { getPostBySlug, getAllPosts } from '@/lib/posts'
 import { ArrowLeft, Calendar, Share2, Tag } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
@@ -38,6 +39,20 @@ function stripLeadingH1Block(body: string): string {
 export function generateStaticParams() {
   const posts = getAllPosts()
   return posts.map((p) => ({ slug: p.slug }))
+}
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params
+  const post = getPostBySlug(params.slug)
+  if (!post) {
+    return {}
+  }
+  const author = getAuthor(post.author)
+  return {
+    title: post.title,
+    description: post.description,
+    authors: author ? [{ name: author.name }] : undefined,
+  }
 }
 
 const markdownComponents = {
@@ -162,6 +177,12 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                 <Calendar className="h-4 w-4" />
                 <span className="font-manrope text-sm">{formattedPost.date}</span>
               </div>
+              <span
+                className="font-manrope text-sm font-medium text-phantom"
+                data-testid="post-author-byline"
+              >
+                By {author.name}
+              </span>
               <button
                 type="button"
                 className="flex items-center gap-2 hover:text-primary-500 transition-colors duration-200"
