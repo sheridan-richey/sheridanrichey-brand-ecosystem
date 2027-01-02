@@ -14,11 +14,11 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <h1 className="mt-4 font-manrope text-4xl font-bold leading-tight text-white sm:text-5xl">
-              I test how AI can help us live better and actually be more human.
+              I&apos;m exploring how to live better and actually be more human.
             </h1>
             <p className="mt-6 font-manrope text-lg leading-relaxed text-white/90 sm:text-xl">
-              I&apos;m Sheridan Richey. I&apos;m 55, and I&apos;m a CTO. I try things in my own life, with AI and
-              without it. Then I tell you what&apos;s working and what&apos;s not.
+              Hi, I&apos;m Sheridan. I want the next 30 years to be good ones. So I&apos;m trying things, with a little
+              help from AI, and sharing what&apos;s working and what&apos;s not.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a

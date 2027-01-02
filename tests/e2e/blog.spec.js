@@ -93,11 +93,10 @@ test.describe('Blog Functionality', () => {
     await expect(sidebarTitles).toHaveCount(expectedCount);
   });
 
-  test('blog index links to framework overview instead of newsletter', async ({ page }) => {
+  test('blog index shows Earlier Stories without newsletter links', async ({ page }) => {
     await page.goto('/blog');
-    const framework = page.locator('main a[href="/zag-matrix"]').filter({ hasText: /Framework overview/i });
-    await expect(framework.first()).toBeVisible();
-    await expect(framework.first()).toHaveAttribute('href', '/zag-matrix');
+    await expect(page.getByRole('heading', { level: 1, name: 'Earlier Stories' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /New stories are on Substack/i })).toBeVisible();
     const newsletter = page.locator('main a[href*="/newsletter"]');
     await expect(newsletter).toHaveCount(0);
   });

@@ -33,8 +33,9 @@ export default function AboutPage() {
               About <span className="gradient-text">Sheridan Richey</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-graphite font-manrope">
-              I&apos;m 55, and I&apos;m a CTO. I test how AI can help us live better and actually be more human. Then I
-              tell you what&apos;s working and what&apos;s not.
+              Hi, I&apos;m Sheridan. I&apos;m 55. A few years ago, I got serious about how to live better. I learned all
+              I could, tried it in my own life, and paid attention to what happened. It transformed how I live.
+              I&apos;m still learning, and I&apos;m still evolving.
             </p>
             <div className="flex justify-center mt-8">
               <img

@@ -10,6 +10,7 @@ interface Author {
   title: string
   bio: string
   headshot: string
+  linkedin?: string
 }
 
 interface AboutAuthorProps {
@@ -54,12 +55,23 @@ export default function AboutAuthor({ author }: AboutAuthorProps) {
             <p className="text-body font-manrope text-graphite mb-3 leading-relaxed">
               {author.bio}
             </p>
-            <Link 
-              href="/about"
-              className="inline-flex items-center text-teal-500 hover:text-teal-600 font-manrope font-medium transition-colors duration-200"
-            >
-              About Sheridan →
-            </Link>
+            {author.linkedin && author.id === 'sean-hokanson' ? (
+              <a
+                href={author.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-teal-500 hover:text-teal-600 font-manrope font-medium transition-colors duration-200"
+              >
+                Sean on LinkedIn
+              </a>
+            ) : (
+              <Link
+                href="/about"
+                className="inline-flex items-center text-teal-500 hover:text-teal-600 font-manrope font-medium transition-colors duration-200"
+              >
+                About Sheridan →
+              </Link>
+            )}
           </div>
         </div>
       </div>

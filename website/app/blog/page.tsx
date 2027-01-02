@@ -1,5 +1,6 @@
 import BlogCard, { BlogCardPost } from '@/components/BlogCard'
 import ZagMatrixSidebar from '@/components/ZagMatrixSidebar'
+import { getAuthor } from '@/data/authors'
 import { getAllPosts } from '@/lib/posts'
 import { SUBSTACK_HOME_URL } from '@/lib/substack'
 import { ArrowRight, Calendar, Tag } from 'lucide-react'
@@ -9,19 +10,22 @@ export default function BlogPage() {
   const allPosts = getAllPosts()
   const featuredPost = allPosts.find((post) => post.featured === true)
 
-  const blogPosts: BlogCardPost[] = allPosts.map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    description: post.description,
-    date: new Date(post.date).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    }),
-    category: post.category,
-    featured: post.featured === true,
-    author: undefined
-  }))
+  const blogPosts: BlogCardPost[] = allPosts.map((post) => {
+    const author = getAuthor(post.author)
+    return {
+      slug: post.slug,
+      title: post.title,
+      description: post.description,
+      date: new Date(post.date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      }),
+      category: post.category,
+      featured: post.featured === true,
+      author: author ? { name: author.name } : undefined,
+    }
+  })
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-light-bg to-white">
@@ -40,7 +44,9 @@ export default function BlogPage() {
                 </div>
               </div>
             </div>
-            <p className="font-manrope text-lg md:text-xl text-graphite/90 mb-6">
+            <h1 className="font-manrope text-4xl md:text-5xl font-bold text-phantom mb-4">Earlier Stories</h1>
+            <p className="font-manrope text-lg md:text-xl text-graphite/90">
+              These came before the show started.{' '}
               <a
                 href={SUBSTACK_HOME_URL}
                 target="_blank"
@@ -48,12 +54,7 @@ export default function BlogPage() {
                 className="font-semibold text-primary-600 hover:text-primary-500"
               >
                 New stories are on Substack.
-              </a>{' '}
-              These are the older ones.
-            </p>
-            <h1 className="font-manrope text-4xl md:text-5xl font-bold text-phantom mb-4">The ZAG Blog</h1>
-            <p className="font-manrope text-lg md:text-xl text-graphite/90">
-              One framework, three pillars. Written for technologists who want signal, not noise.
+              </a>
             </p>
           </div>
         </div>
@@ -76,7 +77,7 @@ export default function BlogPage() {
                       {new Date(featuredPost.date).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'short',
-                        day: 'numeric'
+                        day: 'numeric',
                       })}
                     </span>
                   </div>
@@ -104,30 +105,12 @@ export default function BlogPage() {
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="mb-12">
           <h2 className="font-manrope text-3xl font-bold text-phantom mb-4">All Articles</h2>
-          <p className="font-manrope text-graphite max-w-2xl">
-            Essays on clarity (ZEN), momentum (ACT), and mastery (GEM)—browse the full archive below.
-          </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
           {blogPosts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
-        </div>
-
-        <div className="mt-16 rounded-2xl border border-smoke bg-gradient-to-br from-primary-500/5 to-light-teal/5 p-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <h3 className="font-manrope text-2xl font-bold text-phantom mb-4">New to ZAG?</h3>
-            <p className="font-manrope text-graphite mb-6">
-              Start with the framework overview, then dive into posts by pillar.
-            </p>
-            <Link
-              href="/zag-matrix"
-              className="inline-flex font-manrope bg-primary-500 hover:bg-primary-600 text-white px-8 py-3 rounded-lg transition-colors duration-200 font-semibold"
-            >
-              Framework overview
-            </Link>
-          </div>
         </div>
       </div>
     </div>

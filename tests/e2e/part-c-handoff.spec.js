@@ -9,8 +9,9 @@ test.describe('Part C handoff checks', () => {
   test('homepage hero links to Substack and About', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'I test how AI can help us live better and actually be more human.'
+      "I'm exploring how to live better and actually be more human."
     );
+    await expect(page.getByText("Hi, I'm Sheridan. I want the next 30 years to be good ones.")).toBeVisible();
     await expect(page.getByRole('link', { name: /Watch the latest/i })).toHaveAttribute(
       'href',
       'https://sheridanrichey.substack.com'
@@ -94,12 +95,29 @@ test.describe('Part C handoff checks', () => {
     await expectLatestStoriesSection(page, request);
   });
 
-  test('blog index leads with Substack notice', async ({ page }) => {
+  test('blog index shows Earlier Stories intro and Substack link', async ({ page }) => {
     await page.goto('/blog');
+    await expect(page.getByRole('heading', { level: 1, name: 'Earlier Stories' })).toBeVisible();
+    await expect(page.getByText('These came before the show started.')).toBeVisible();
     await expect(page.getByRole('link', { name: /New stories are on Substack/i })).toHaveAttribute(
       'href',
       'https://sheridanrichey.substack.com'
     );
+    await expect(page.getByText('New to ZAG?')).toHaveCount(0);
+  });
+
+  test('dad-2.0 credits Sean Hokanson at top and in author box', async ({ page }) => {
+    await page.goto('/blog/dad-2.0');
+    await expect(page.getByTestId('post-author-byline')).toHaveText('By Sean Hokanson');
+    await expect(page.getByRole('link', { name: 'Sean on LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/sean-hokanson-5b46012/'
+    );
+  });
+
+  test('Sheridan post shows Sheridan byline', async ({ page }) => {
+    await page.goto('/blog/sleep-over-everything');
+    await expect(page.getByTestId('post-author-byline')).toHaveText('By Sheridan Richey');
   });
 
   test('blog post includes compact Substack embed', async ({ page }) => {
@@ -116,7 +134,9 @@ test.describe('Part C handoff checks', () => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Sheridan Richey \| What's Working, What's Not/);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('test how AI can help us live better and actually be more human');
+    expect(description).toBe(
+      "I'm exploring how to live better and actually be more human, with a little help from AI. I share what's working and what's not."
+    );
   });
 
   test('about page title matches handoff SEO copy', async ({ page }) => {
@@ -129,8 +149,25 @@ test.describe('Part C handoff checks', () => {
     await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', aboutDescription);
   });
 
-  test('contact page should not link to speaking', async ({ page }) => {
+  test('about page opening matches wording spec', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page.getByText("Hi, I'm Sheridan. I'm 55. A few years ago, I got serious about how to live better.")).toBeVisible();
+  });
+
+  test('contact page copy and subject options match wording spec', async ({ page }) => {
     await page.goto('/contact');
+    await expect(page.getByText("Tell me what's working for you, what isn't, or just say hello. I read every note.")).toBeVisible();
+    await expect(page.getByText('Email is the best way to reach me. LinkedIn works too.')).toBeVisible();
     await expect(page.locator('main a[href="/speaking"]')).toHaveCount(0);
+    const subject = page.locator('#subject');
+    await expect(subject.locator('option', { hasText: 'Executive Coaching' })).toHaveCount(0);
+    await expect(subject.locator('option', { hasText: 'Speaking Engagement' })).toHaveCount(0);
+    await expect(subject.locator('option', { hasText: 'ZAG Matrix Workshop' })).toHaveCount(0);
+    await expect(subject.locator('option', { hasText: 'Partnership Opportunity' })).toHaveCount(1);
+    await expect(subject.locator('option', { hasText: 'General Inquiry' })).toHaveCount(1);
+    await expect(page.locator('#message')).toHaveAttribute(
+      'placeholder',
+      "What's working, what isn't, or just say hello."
+    );
   });
 });
