@@ -9,4 +9,10 @@ export type LatestStoryEntry = {
   url: string
 }
 
-export const MANUAL_LATEST_STORIES: LatestStoryEntry[] = []
+export const MANUAL_LATEST_STORIES: LatestStoryEntry[] = [
+  {
+    title: 'My Word for 2027: Younger',
+    date: '2027-01-01',
+    url: 'https://sheridanrichey.substack.com/p/my-word-for-2027-younger',
+  },
+]
