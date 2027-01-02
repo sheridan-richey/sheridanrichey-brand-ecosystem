@@ -4,7 +4,7 @@ date: "2025-12-01"
 category: "GEM"
 author: "sheridan-richey"
 description: "The strategic thinking behind my transition from Henry Schein One to OptConnect, and how it aligns with the ZAG Matrix framework."
-featured: true
+featured: false
 ---
 
 # Why I'm Transitioning to OptConnect: A GEM Framework Decision

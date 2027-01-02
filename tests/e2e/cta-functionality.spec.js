@@ -30,13 +30,13 @@ test.describe('Primary navigation CTAs', () => {
     await expect(menu.locator('a[href="/newsletter"]')).toHaveCount(0);
   });
 
-  test('footer should link to blog, about, contact, speaking, and framework', async ({ page }) => {
+  test('footer should link to blog, about, contact, and framework', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.locator('footer a[href="/blog"]').first()).toBeVisible();
     await expect(page.locator('footer a[href="/about"]').first()).toBeVisible();
     await expect(page.locator('footer a[href="/contact"]').first()).toBeVisible();
-    await expect(page.locator('footer a[href="/speaking"]').first()).toBeVisible();
+    await expect(page.locator('footer a[href="/speaking"]')).toHaveCount(0);
     await expect(page.locator('footer a[href="/zag-matrix"]').first()).toBeVisible();
     await expect(page.locator('footer a[href="/newsletter"]')).toHaveCount(0);
     await expect(page.locator('footer a[href="/resources"]')).toHaveCount(0);

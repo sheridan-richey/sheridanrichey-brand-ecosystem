@@ -83,12 +83,14 @@ test.describe('Blog Functionality', () => {
     await expect(page.locator('main')).toBeVisible();
   });
 
-  test('blog shows exactly one ZAG Matrix sidebar in main content', async ({ page }) => {
+  test('blog shows at most one ZAG Matrix sidebar in main content', async ({ page }) => {
     await page.goto('/blog');
     const sidebarTitles = page
       .locator('main')
       .getByRole('heading', { name: 'The ZAG Matrix', exact: true });
-    await expect(sidebarTitles).toHaveCount(1);
+    const featuredBand = page.locator('main').getByText('Featured Post', { exact: true });
+    const expectedCount = (await featuredBand.count()) > 0 ? 1 : 0;
+    await expect(sidebarTitles).toHaveCount(expectedCount);
   });
 
   test('blog index links to framework overview instead of newsletter', async ({ page }) => {

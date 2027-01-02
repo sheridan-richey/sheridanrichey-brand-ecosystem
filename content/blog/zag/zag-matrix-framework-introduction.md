@@ -11,7 +11,7 @@ tags:
   - "purpose"
   - "framework"
   - "executive leadership"
-featured: true
+featured: false
 ---
 # The ZAG Matrix: A Framework for Awakened Technologists
 
