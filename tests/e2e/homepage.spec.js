@@ -1,5 +1,7 @@
 // tests/e2e/homepage.spec.js
 const { test, expect } = require('@playwright/test');
+const { expectLatestStoriesSection } = require('./helpers/latest-stories-ui');
+const { getHomepageExpectations } = require('./helpers/homepage-expectations');
 
 test.describe('Homepage Functionality', () => {
   test('homepage should load successfully with all sections', async ({ page }) => {
@@ -18,13 +20,13 @@ test.describe('Homepage Functionality', () => {
     await expect(page.getByRole('link', { name: /About me/i })).toBeVisible();
   });
 
-  test('homepage should have latest stories section', async ({ page }) => {
+  test('homepage should have latest stories section', async ({ page, request }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { name: 'Latest stories' })).toBeVisible();
     await expect(page.getByText("The latest things I'm testing.")).toBeVisible();
-    const storyLinks = page.locator('main a[href^="/blog/"]');
-    expect(await storyLinks.count()).toBeGreaterThanOrEqual(1);
+    await expectLatestStoriesSection(page, request);
+    const { storyCount } = getHomepageExpectations();
+    expect(storyCount).toBe(3);
   });
 
   test('homepage should not promote newsletter signup', async ({ page }) => {

@@ -1,5 +1,9 @@
 // Part C handoff: Substack hero, signup placeholder, latest stories
 const { test, expect } = require('@playwright/test');
+const {
+  expectLatestEpisodeSection,
+  expectLatestStoriesSection,
+} = require('./helpers/latest-stories-ui');
 
 test.describe('Part C handoff checks', () => {
   test('homepage hero links to Substack and About', async ({ page }) => {
@@ -17,17 +21,7 @@ test.describe('Part C handoff checks', () => {
 
   test('latest episode section sits between hero and signup', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'My Word for 2027: Younger' })).toBeVisible();
-    await expect(
-      page.getByText("What worked and what didn't in my year of Architect, and where AI helped.")
-    ).toBeVisible();
-    const watchLink = page.locator('[data-testid="latest-episode-section"] a', { hasText: 'Watch' });
-    await expect(watchLink).toHaveAttribute(
-      'href',
-      'https://sheridanrichey.substack.com/p/my-word-for-2027-younger'
-    );
-    await expect(watchLink).toHaveAttribute('target', '_blank');
-    await expect(watchLink).toHaveAttribute('rel', /noopener/);
+    await expectLatestEpisodeSection(page);
 
     const order = await page.evaluate(() => {
       const hero = document.querySelector('h1');
@@ -95,19 +89,9 @@ test.describe('Part C handoff checks', () => {
     await expect(page.getByText("The latest things I'm testing.")).toBeVisible();
   });
 
-  test('latest stories list shows Substack premiere then top blog posts', async ({ page }) => {
+  test('latest stories list matches curated story data', async ({ page, request }) => {
     await page.goto('/');
-    const storyLinks = page.locator('section:has(h2:text("Latest stories")) ul li a');
-    await expect(storyLinks).toHaveCount(3);
-    await expect(storyLinks.nth(0)).toContainText('My Word for 2027: Younger');
-    await expect(storyLinks.nth(0)).toHaveAttribute(
-      'href',
-      'https://sheridanrichey.substack.com/p/my-word-for-2027-younger'
-    );
-    await expect(storyLinks.nth(1)).toContainText('Sleep Over Everything');
-    await expect(storyLinks.nth(1)).toHaveAttribute('href', '/blog/sleep-over-everything');
-    await expect(storyLinks.nth(2)).toContainText('The Learning Tour');
-    await expect(storyLinks.nth(2)).toHaveAttribute('href', '/blog/the-learning-tour');
+    await expectLatestStoriesSection(page, request);
   });
 
   test('blog index leads with Substack notice', async ({ page }) => {

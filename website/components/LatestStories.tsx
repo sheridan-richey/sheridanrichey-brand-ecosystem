@@ -1,9 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, Calendar, ExternalLink } from 'lucide-react'
-import { getAllPosts } from '@/lib/posts'
-import { MANUAL_LATEST_STORIES, type LatestStoryEntry } from '@/data/latest-stories'
-
-const STORY_COUNT = 3
+import { resolveLatestStories, type LatestStoryEntry } from '@/data/latest-stories'
 
 function formatStoryDate(dateInput: string): string {
   return new Date(dateInput).toLocaleDateString('en-US', {
@@ -11,29 +8,6 @@ function formatStoryDate(dateInput: string): string {
     month: 'short',
     day: 'numeric',
   })
-}
-
-function blogFallbackStories(): LatestStoryEntry[] {
-  return getAllPosts()
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, STORY_COUNT)
-    .map((post) => ({
-      title: post.title,
-      date: post.date,
-      url: `/blog/${post.slug}`,
-    }))
-}
-
-/** Merges manual Substack entries with blog posts until three stories are shown. */
-export function resolveLatestStories(): LatestStoryEntry[] {
-  const manual = [...MANUAL_LATEST_STORIES]
-  if (manual.length >= STORY_COUNT) {
-    return manual.slice(0, STORY_COUNT)
-  }
-  const needed = STORY_COUNT - manual.length
-  const manualUrls = new Set(manual.map((s) => s.url))
-  const blogFill = blogFallbackStories().filter((s) => !manualUrls.has(s.url))
-  return [...manual, ...blogFill.slice(0, needed)]
 }
 
 function isExternalUrl(url: string): boolean {
